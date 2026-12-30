@@ -116,7 +116,7 @@ function SearchBar({ bar, input, chat, started, placeholder, analytics, voice }:
   const sendTracking = analytics ? { 'data-analytics': `${analytics}-send` } : {};
   const dictation = useDictation(chat.dictation, (words) => {
     bar.setText((current) => [current.trimEnd(), words].filter(Boolean).join(' '));
-  });
+  }, chat.busy || Boolean(chat.pendingQuestion));
   const voiceOn = useVoiceAvailable(chat.dictation, voice);
   const clear = () => {
     bar.clear();
