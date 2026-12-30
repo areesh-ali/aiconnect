@@ -75,3 +75,22 @@ for (const module of ['inline', 'search']) {
     await expect(message).toHaveCount(0);
   });
 }
+
+test('the search drops the message once a question replaces one that waits for the connection', async ({ page }) => {
+  await playMicrophone(page, FAILURES[0].name);
+  await page.goto('/?module=search&attachments');
+  const field = page.locator('.aic-search-input');
+  await field.fill('A short novel?');
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Dictate' }).click();
+  const message = page.locator('.aic-composer-note');
+  await expect(message).toHaveText(FAILURES[0].words);
+
+  await field.fill('');
+  await page.keyboard.press('Enter');
+  await expect(message).toBeVisible();
+
+  await field.fill('A long novel?');
+  await page.keyboard.press('Enter');
+  await expect(message).toHaveCount(0);
+});

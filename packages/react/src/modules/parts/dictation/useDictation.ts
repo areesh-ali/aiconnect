@@ -232,7 +232,7 @@ export function useDictation(dictation: Dictation | null, onFinal: (text: string
   }, [stop]);
   useEndWhenHidden(recording, end);
 
-  return { ...view, error, start, stop, cancel: end };
+  return { ...view, error, start, stop, cancel: end, dismissError: () => setError(null) };
 }
 
 export type DictationState = ReturnType<typeof useDictation>;
